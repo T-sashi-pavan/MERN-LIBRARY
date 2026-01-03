@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MERN Library Books</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.95;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Books Section */
+        .books-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Book Card */
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        .book-card.available:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .book-card.coming-soon {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        .book-card.coming-soon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Coming Soon Ribbon */
+        .ribbon {
+            position: absolute;
+            top: 25px;
+            right: -35px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 45px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+            z-index: 10;
+        }
+
+        /* Book Icon */
+        .book-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .book-card.coming-soon .book-icon {
+            background: linear-gradient(135deg, #a8a8a8 0%, #7a7a7a 100%);
+            box-shadow: 0 8px 20px rgba(122, 122, 122, 0.3);
+        }
+
+        /* Book Title */
+        .book-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        /* Status Badge */
+        .status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status.available {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #065f46;
+        }
+
+        .status.coming-soon {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #92400e;
+        }
+
+        /* Book Description */
+        .book-description {
+            text-align: center;
+            color: #718096;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            min-height: 45px;
+        }
+
+        /* Action Button */
+        .book-action {
+            text-align: center;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .book-card.available:hover .book-action {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .book-card.coming-soon .book-action {
+            background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .book-card {
+                padding: 35px 25px;
+            }
+
+            .ribbon {
+                font-size: 0.7rem;
+                padding: 6px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px 40px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .book-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            .book-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>📚 MERN LIBRARY CASE STUDIES NOTES</h1>
+        <p>Learn TypeScript, MongoDB & More</p>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="books-grid">
+            <!-- TypeScript Book - Available -->
+            <div class="book-card available" onclick="window.open('https://www.canva.com/design/DAG9EqA6Dw4/iLppgSgfp8XTTZ66RavTeQ/edit?utm_content=DAG9EqA6Dw4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton', '_blank')">
+                <div class="book-icon">📘</div>
+                <h2 class="book-title">TypeScript Book</h2>
+                <div style="text-align: center;">
+                    <span class="status available">Available</span>
+                </div>
+                <p class="book-description">Learn modern TypeScript with practical examples and best practices and even beginner can grab easily .</p>
+                <div class="book-action">View Book →</div>
+            </div>
+
+            <!-- MongoDB Book - Available -->
+            <div class="book-card available" onclick="window.open('https://www.canva.com/design/DAG9LK5hnuU/xpVteCJcbrxUkTWdofI5Vg/edit?utm_content=DAG9LK5hnuU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton', '_blank')">
+                <div class="book-icon">🍃</div>
+                <h2 class="book-title">MongoDB Book</h2>
+                <div style="text-align: center;">
+                    <span class="status available">Available</span>
+                </div>
+                <p class="book-description">Complete guide to MongoDB database basic commands , schema design and operations.</p>
+                <div class="book-action">View Book →</div>
+            </div>
+
+            <!-- Express.js Book - Coming Soon -->
+            <div class="book-card coming-soon">
+                <div class="ribbon">Coming Soon</div>
+                <div class="book-icon">⚡</div>
+                <h2 class="book-title">Express.js Book</h2>
+                <div style="text-align: center;">
+                    <span class="status coming-soon">Coming Soon</span>
+                </div>
+                <p class="book-description">Build powerful backend applications with Express.js framework.</p>
+                <div class="book-action">Not Available Yet</div>
+            </div>
+
+            <!-- React.js Book - Coming Soon -->
+            <div class="book-card coming-soon">
+                <div class="ribbon">Coming Soon</div>
+                <div class="book-icon">⚛️</div>
+                <h2 class="book-title">React.js Book</h2>
+                <div style="text-align: center;">
+                    <span class="status coming-soon">Coming Soon</span>
+                </div>
+                <p class="book-description">Create modern web applications with React and latest features.</p>
+                <div class="book-action">Not Available Yet</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Team Room 11</p>
+    </footer>
+</body>
+</html>
